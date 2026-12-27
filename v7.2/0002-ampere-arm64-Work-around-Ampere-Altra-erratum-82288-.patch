@@ -23,8 +23,7 @@ diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/ar
 index 88b4aa45a206..0830d54b3d00 100644
 --- a/Documentation/arch/arm64/silicon-errata.rst
 +++ b/Documentation/arch/arm64/silicon-errata.rst
-@@ -53,6 +53,8 @@ stable kernels.
- | Allwinner      | A64/R18         | UNKNOWN1        | SUN50I_ERRATUM_UNKNOWN1     |
+@@ -54,5 +54,7 @@ stable kernels.
  +----------------+-----------------+-----------------+-----------------------------+
  +----------------+-----------------+-----------------+-----------------------------+
 +| Ampere         | Altra           | #82288          | ALTRA_ERRATUM_82288         |
@@ -184,9 +183,7 @@ diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
 index b09f27f7846f..8fed7861502f 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -6384,6 +6384,17 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_XILINX, 0x5021, of_pci_make_dev_node);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_REDHAT, 0x0005, of_pci_make_dev_node);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_EFAR, 0x9660, of_pci_make_dev_node);
+@@ -6386,4 +6386,15 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_EFAR, 0x9660, of_pci_make_dev_node);
  
 +#ifdef CONFIG_ALTRA_ERRATUM_82288
 +static void quirk_altra_erratum_82288(struct pci_dev *dev)
